@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* Light Mode Theme */
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --color-sidebar-light: #f9fafb;
+  --color-sidebar-hover-light: #f3f4f6;
+  --color-sidebar-active-light: #e5e7eb;
+  --color-surface-light: #ffffff;
+  --color-surface-elevated-light: #f9fafb;
+  --color-text-primary-light: #111827;
+  --color-text-secondary-light: #6b7280;
+  --color-text-muted-light: #9ca3af;
+  
+  /* Dark Mode Theme */
+  --color-sidebar-dark: #171717;
+  --color-sidebar-hover-dark: #212121;
+  --color-sidebar-active-dark: #2f2f2f;
+  --color-surface-dark: #1a1a1a;
+  --color-surface-elevated-dark: #2a2a2a;
+  --color-text-primary-dark: #ececec;
+  --color-text-secondary-dark: #b4b4b4;
+  --color-text-muted-dark: #8e8e8e;
+
+  /* Accent (same for both) */
+  --color-accent: #10a37f;
+
+  --animate-fade-in: fade-in 150ms ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #212121;
+  color: #ececec;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #565656;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b6b6b;
+}
+
+/* Form elements */
+input,
+textarea {
+  font-family: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #8e8e8e;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #565656 !important;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+/* Sidebar button */
+.sidebar-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  color: #ececec;
+  font-size: 0.875rem;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  transition: all 150ms ease;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidebar-btn:hover {
+  background-color: #2f2f2f;
+}
+
+.sidebar-btn.active {
+  background-color: #2f2f2f;
+}
+
+/* Chat input */
+.chat-input-container {
+  background: #2f2f2f;
+  border-radius: 1.5rem;
+  border: 1px solid #424242;
+  padding: 0.75rem 1rem;
+  transition: border-color 150ms ease;
+}
+
+.chat-input-container:focus-within {
+  border-color: #565656;
+}
+
+.chat-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ececec;
+  font-size: 1rem;
+  width: 100%;
+  resize: none;
+  line-height: 1.5;
+}
+
+/* Send button */
+.send-btn {
+  background: #ececec;
+  color: #171717;
+  border: none;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+  min-height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 150ms ease, opacity 150ms ease;
+  flex-shrink: 0;
+}
+
+.send-btn:hover:not(:disabled) {
+  background: #d9d9d9;
+}
+
+.send-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Form input styling */
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  background-color: #f3f4f6;
+  border: 1px solid #d1d5db;
+  color: #111827;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.form-input:focus {
+  border-color: #9ca3af;
+}
+
+.form-input::placeholder {
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] .form-input {
+  background-color: #171717;
+  border-color: #424242;
+  color: #ececec;
+}
+
+html[data-theme="dark"] .form-input:focus {
+  border-color: #565656;
+}
+
+html[data-theme="dark"] .form-input::placeholder {
+  color: #8e8e8e;
+}
+
+/* Primary button */
+.btn-primary {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background-color: #10a37f;
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: opacity 150ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Secondary button */
+.btn-secondary {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background-color: #424242;
+  color: #ececec;
+  border: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #4a4a4a;
+}
+
+/* Card */
+.card {
+  background-color: #2f2f2f;
+  border: 1px solid #424242;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+/* Ensure full width containers */
+.full-width {
+  width: 100%;
+}
